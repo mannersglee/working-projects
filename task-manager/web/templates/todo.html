@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TODO 任务看板 · Working Projects</title>
+  __TODO_CSS__
+</head>
+<body>
+  <main class="layout">
+    <header class="masthead">
+      <div>
+        <h1>TODO 任务看板</h1>
+        <p class="summary" id="summary"></p>
+      </div>
+      <div class="refresh">
+        <button type="button" id="add-task">添加</button>
+        <button type="button" id="regenerate">刷新</button>
+      </div>
+    </header>
+    <div class="refresh-feedback">
+        <p class="meta" id="regenerate-status" role="status"></p>
+        <p class="meta" id="regenerate-help" hidden>
+          在项目目录运行 <code>python app.py</code>，再<a href="http://__TODO_SERVER__/TODO/TODO.html">打开本地看板</a>。
+        </p>
+    </div>
+    <noscript><p class="empty">启用 JavaScript 后可查看任务列表和甘特图。</p></noscript>
+    <div class="board-filters" role="search" aria-label="搜索与筛选任务">
+      <div class="search-field"><label for="search">搜索任务</label><input class="search" id="search" type="search" placeholder="搜索任务名称、时间、优先级或说明"></div>
+      <div><label for="tag-filter">优先级</label><select id="tag-filter"><option value="">全部优先级</option>__TAG_OPTIONS__</select></div>
+      <div><label for="status-filter">状态</label><select id="status-filter"><option value="">全部状态</option><option selected>未完成</option><option>已完成</option></select></div>
+    </div>
+    <div class="panels">
+      <section class="panel" aria-labelledby="list-heading chart-heading">
+        <div class="board-content" id="task-board">
+        <header class="board-head">
+          <div class="panel-head"><h2 id="list-heading">任务列表</h2></div>
+          <div class="panel-head timeline-head">
+            <div><h2 id="chart-heading">截止日期甘特图</h2><p class="meta" id="range" hidden></p></div>
+            <div class="scale" id="scale" role="group" aria-label="时间刻度">
+              <button type="button" data-scale="week" aria-pressed="true">按周</button>
+              <button type="button" data-scale="day" aria-pressed="false">按日</button>
+            </div>
+          </div>
+        </header>
+        <p class="empty" id="list-empty" hidden>没有匹配的任务。</p>
+        <div class="timeline" id="timeline" tabindex="0" role="region" aria-label="任务列表与甘特图，左侧任务固定，时间轴可横向滚动">
+          <div class="chart" id="chart"><div id="chart-axis"></div><ol class="tasks" id="tasks" aria-labelledby="list-heading"></ol></div>
+        </div>
+        <p class="empty" id="chart-empty" hidden>当前任务没有截止时间。</p>
+        <div class="board-splitter" id="task-list-splitter" role="separator" tabindex="0" aria-orientation="vertical" aria-label="调整任务列表与甘特图占比" title="左右拖动调整占比，双击恢复默认"></div>
+        </div>
+        <footer class="chart-footer" id="chart-footer">
+          <div class="legend" id="legend"><span class="legend-due">截止日期</span><span class="legend-today" id="today-key">今天</span></div>
+          <p class="meta" id="selection" aria-live="polite"></p>
+          <p class="meta" id="chart-instructions">甘特图单击选中任务 · 双击查看详情 · 键盘 Enter 查看详情</p>
+        </footer>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="task-dialog" aria-labelledby="task-dialog-title">
+    <div class="task-dialog-header">
+      <div><p class="task-dialog-kicker" id="task-dialog-kicker">任务详情</p><h2 id="task-dialog-title"></h2></div>
+      <button type="button" id="close-task-dialog" aria-label="关闭任务弹窗">关闭</button>
+    </div>
+    <section id="task-view" class="task-view">
+      <div id="task-detail-scroll" class="task-detail-scroll" tabindex="0" role="region" aria-label="任务详情，可上下滚动">
+        <dl class="task-facts">
+          <div><dt>截止时间</dt><dd id="task-view-due"></dd></div>
+          <div><dt>优先级</dt><dd><span id="task-view-tag"></span></dd></div>
+          <div><dt>状态</dt><dd id="task-view-status"></dd></div>
+        </dl>
+        <h3 class="task-description-heading">详细说明</h3>
+        <article id="task-description" class="markdown-body"></article>
+      </div>
+      <div class="task-dialog-footer"><span class="meta">Esc 关闭 · 拖动右下角调整大小</span><button type="button" id="edit-task-detail" class="task-primary">编辑任务</button></div>
+    </section>
+    <form id="task-editor" hidden>
+      <div class="task-form-scroll">
+      <label for="edit-task-title">任务名称</label>
+      <input id="edit-task-title" name="title" required>
+      <label for="edit-task-due">截止时间（可留空）</label>
+      <input id="edit-task-due" name="due" type="date">
+      <label class="time-toggle"><input id="task-include-time" type="checkbox">精确到分钟</label>
+      <label for="edit-task-tag">优先级（可留空）</label>
+      <select id="edit-task-tag" name="tag">__TAG_OPTIONS__</select>
+      <div id="task-details-fields">
+        <label for="edit-task-status">状态</label>
+        <select id="edit-task-status" name="status"><option>未完成</option><option>已完成</option></select>
+        <label for="edit-task-description">详细说明（Markdown）</label>
+        <textarea id="edit-task-description" name="description" rows="5" spellcheck="false"></textarea>
+      </div>
+      <p id="task-edit-status" role="status" aria-live="polite"></p>
+      <div id="task-delete-confirm" hidden>
+        <p id="task-delete-message"></p>
+        <div class="task-editor-actions"><button type="button" id="cancel-task-delete">取消删除</button><button type="button" id="confirm-task-delete" class="danger">确认删除</button></div>
+      </div>
+      </div>
+      <div class="task-editor-actions"><button type="button" id="delete-task" class="danger">删除任务</button><button type="button" id="cancel-task-edit">取消</button><button type="submit" id="save-task">保存修改</button></div>
+    </form>
+  </dialog>
+
+  <script type="application/json" data-format="__TODO_FORMAT__" data-revision="__TODO_REVISION__" id="todo-data">__TODO_DATA__</script>
+  __TODO_JS__
+</body>
+</html>
