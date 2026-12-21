@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sun &amp; Abraham (2021) 文献汇报</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#272527;font-family:"Kaiti SC",KaiTi,serif}
+main{width:min(100vw,133.333vh);margin:auto;container-type:inline-size}
+.slide{position:relative;aspect-ratio:4/3;display:flex;flex-direction:column;background:white url(beamer-background.png) center/cover;color:#241d1e;font-size:3cqw}
+header,h1,h2,footer{background:#971f30;color:white}header,footer{font:1.65cqw/1.5 system-ui,sans-serif;padding:.5cqw 3cqw}
+h1,h2{margin:0;padding:1.1cqw 3cqw;font-size:4.4cqw}header{background:#681622}.body{margin:auto 6%;line-height:1.5}
+.cover{text-align:center}.cover img{width:40%}.cover h1{margin-bottom:2cqw}
+footer{margin-top:auto}footer div{display:flex;justify-content:space-between}footer div+div{border-top:1px solid #ffffff65}
+.slide ul li::marker{color:#971f30}.slide a{color:#971f30}button{cursor:pointer;padding:.35em .8em}
+.controls{position:fixed;right:1rem;bottom:.5rem;display:flex;gap:.4em;opacity:.25}.controls:hover,.controls:focus-within{opacity:1}
+@media screen{body{min-height:100vh;display:grid;align-items:center}.ready .slide:not(.active){display:none}}
+@page{size:256mm 192mm;margin:0}
+@media print{main{width:256mm}.slide{width:256mm;height:192mm;break-after:page;print-color-adjust:exact}.slide:last-child{break-after:auto}.controls{display:none}}
+/* —— 以下为汇报页补充样式 —— */
+m{font-family:"Times New Roman",Times,serif;font-style:italic}
+.up{font-style:normal}
+.eq{position:relative;display:flex;justify-content:center;align-items:center;padding:0 4.4cqw;margin:.45cqw 0;font-family:"Times New Roman",Times,serif;font-style:italic;font-size:2.75cqw;line-height:1.5}
+.eq .l{text-align:center}
+.eq .l>div{white-space:nowrap}
+.eq .n{position:absolute;right:0;top:50%;transform:translateY(-50%);font-style:normal;font-size:2.05cqw}
+.eq.sm{font-size:2.5cqw}
+.eq.xs{font-size:2.28cqw;line-height:1.45}
+.f{display:inline-block;vertical-align:-.42em;text-align:center;margin:0 .14em;line-height:1.1;font-size:.8em}
+.f>span{display:block;padding:0 .22em}
+.f>span+span{border-top:.07em solid currentColor}
+.sm{font-size:2.5cqw}
+.xs{font-size:2.1cqw;line-height:1.45}
+.note{font-size:2.05cqw;color:#5b4a4c;line-height:1.45}
+.box{border-left:.42cqw solid #971f30;background:#971f3014;padding:.4cqw .9cqw;margin:.5cqw 0}
+.cols{display:flex;gap:2.2cqw;align-items:flex-start}
+.cols>*{flex:1;min-width:0}
+table.t{border-collapse:collapse;width:100%;font-size:2.2cqw;line-height:1.35;margin:.35cqw 0}
+table.t th{background:#971f3018;color:#681622;font-weight:600;text-align:left;padding:.2cqw .4cqw;border-bottom:.1cqw solid #971f30}
+table.t td{padding:.18cqw .4cqw;border-bottom:1px solid #241d1e22;vertical-align:top}
+table.t td.c,table.t th.c{text-align:center}
+table.t.s{font-size:1.92cqw;line-height:1.3}
+table.t.s th,table.t.s td{padding:.13cqw .3cqw}
+.k{color:#971f30}
+h3{font-size:2.6cqw;margin:.3cqw 0 .1cqw;color:#681622}
+ol.ag{line-height:1.75}ol.ag li.cur{color:#971f30;font-weight:700}
+.slide ul,.slide ol{margin:.25cqw 0;padding-left:1.5em}
+.slide li{margin:.08cqw 0}
+.slide p{margin:.35cqw 0}
+</style>
+<main data-author="汇报人" data-institute="中国人民大学" data-short-title="Sun &amp; Abraham (2021) 文献汇报">
+<section class="slide" id="cover"><div class="body cover"><h1>在处理效应异质的事件研究中<br>估计动态处理效应</h1><p>Sun &amp; Abraham (2021), <i>Journal of Econometrics</i> 225: 175–199</p><p>文献汇报 · 汇报人 · 中国人民大学</p><img src="ruc-logo.png" alt="中国人民大学"></div></section>
+<section class="slide" id="agenda"><header>目录</header><h2>汇报提纲</h2><div class="body"><ol class="ag">
+<li><a href="#s1">研究背景与识别对象</a><span class="note">　研究惯例、文献定位、CATT 与三条识别假设</span></li>
+<li><a href="#s2">TWFE 相对期系数的分解</a><span class="note">　命题 1–4、权重、预趋势检验为何失效</span></li>
+<li><a href="#s3">交互加权（IW）估计量</a><span class="note">　目标参数、三步法、DID 构件、渐近性质</span></li>
+<li><a href="#s4">实证应用与总结</a><span class="note">　HRS 住院冲击、凸包检验、评价与延伸</span></li>
+<li><a href="#refs">参考文献与附录</a><span class="note">　证明要点与复算核对</span></li>
+</ol></div></section>
+
+<section class="slide" id="s1"><header>目录</header><h2>一、研究背景与识别对象</h2><div class="body"><ol class="ag">
+<li class="cur">研究背景与识别对象</li><li>TWFE 相对期系数的分解</li><li>交互加权（IW）估计量</li><li>实证应用与总结</li></ol>
+<div class="box sm">本节要回答：<b>研究者想估什么（CATT）、需要什么假设（A1–A3）、TWFE 实际估了什么</b>。</div></div></section>
+
+<section class="slide" id="mot"><header>一、研究背景与识别对象</header><h2>研究动机：标准做法与两个未言明前提</h2><div class="body">
+<p class="sm">交错采纳下，应用研究普遍估计动态 TWFE 回归（式 1），把 <m>μ̂<sub>ℓ</sub></m> 读作“处理后第 ℓ 期的平均效应”：</p>
+<div class="eq"><div class="l"><div>Y<sub>i,t</sub> = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>ℓ</sub> μ<sub>ℓ</sub> 1{t − E<sub>i</sub> = ℓ} + υ<sub>i,t</sub></div></div><span class="n">(1)</span></div>
+<ul class="sm">
+<li><span class="k">惯例一</span>：报告 <m>μ̂<sub>ℓ</sub></m> 作为动态效应；<span class="k">惯例二</span>：用处理前系数检验平行趋势（<m>μ<sub>ℓ</sub> = 0</m>, <m>ℓ&lt;0</m>；Roth 2019 的综述）。</li>
+<li>Roth (2019) 的 70 篇样本中，有公开数据与代码的 12 篇 top-3 期刊“event study”论文：4 篇单一时点（DiD），<b>8 篇处理时点不同</b>。</li>
+<li>由此暴露两个未言明的前提：（i）<m>μ<sub>ℓ</sub></m> 只反映第 ℓ 期的效应；（ii）<m>μ̂<sub>ℓ&lt;0</sub></m> 不显著 ⇒ 平行趋势成立。</li>
+</ul>
+<div class="box sm"><b>本文结论：</b>跨队列异质时两者皆不成立——<m>μ<sub>ℓ</sub></m> 被其他时期的效应“污染”，处理前系数既可能无预趋势也显著，也可能有预趋势却为零。</div>
+</div></section>
+
+<section class="slide" id="contrib"><header>一、研究背景与识别对象</header><h2>两项贡献：诊断与估计</h2><div class="body">
+<div class="cols">
+<div><h3>贡献一：<m>μ<sub>ℓ</sub></m> 究竟估计了什么</h3>
+<ul class="sm">
+<li>对一般设定 (4) 分解 <m>μ<sub>g</sub></m>：它是<b>自身期、其他纳入期、被排除期</b>以及从未处理组的 <m>CATT</m>（或趋势差）的线性组合。</li>
+<li>权重由一条<b>辅助回归</b>给出，只依赖队列分布与设定选择，与 <m>Y</m> 无关；作者发布 Stata 程序 <span class="up">eventstudyweights</span>。</li>
+<li>推论：处理前系数被<b>处理后</b> CATT 污染 ⇒ 用 leads 检验预趋势无效。</li>
+</ul></div>
+<div><h3>贡献二：可解释的替代估计量</h3>
+<ul class="sm">
+<li>交互加权（IW）估计量：先在“队列 × 相对期”饱和回归中估计 <m>CATT<sub>e,ℓ</sub></m>，再按<b>队列份额</b>加权。</li>
+<li>权重非负、和为 1 ⇒ 凸组合，且不受其他相对时期效应影响。</li>
+<li>与 Callaway–Sant'Anna 的关系：无协变量、有从未处理组时二者等价。</li>
+</ul></div>
+</div>
+<div class="box sm">实证：沿用 Dobkin et al. (2018) 的 HRS 住院冲击。FE 与 IW 量级相近，但 FE 的预趋势系数 <m>μ̂<sub>−2</sub></m> 落在其背后 <m>CATT<sub>e,−2</sub></m> 的凸包之外，而 IW 按构造不会。</div>
+</div></section>
+
+<section class="slide" id="lit"><header>一、研究背景与识别对象</header><h2>文献定位：静态看 Goodman-Bacon，动态看本文</h2><div class="body">
+<table class="t s">
+<tr><th style="width:20%">文献</th><th style="width:14%">设定</th><th style="width:18%">基本构件</th><th style="width:20%">对照组 / 反事实</th><th>关键结论</th></tr>
+<tr><td>Goodman-Bacon (2018, 2021)</td><td>静态 TWFE</td><td>CATT 在某段相对期上的平均</td><td>所有 2×2 DiD 的加权平均</td><td>“时点比较”产生坏对照：已处理组被当作对照组</td></tr>
+<tr><td>de Chaisemartin &amp; D'Haultfœuille (2020)</td><td>静态 TWFE</td><td>组（group）层面效应</td><td>组间比较</td><td>权重可为负；提出 <m>DID<sub>M</sub></m></td></tr>
+<tr><td>Callaway &amp; Sant'Anna (2020, 2021)</td><td>交错 DiD</td><td><m>ATT(g,t)</m></td><td>从未处理或尚未处理</td><td>灵活聚合；可加协变量与 DR 估计；自助法同时置信带</td></tr>
+<tr><td>Borusyak &amp; Jaravel (2017)</td><td>动态</td><td><m>ATT<sub>ℓ</sub></m>（隐含同质）</td><td>从未处理</td><td>指出相对期哑变量的共线性；在 DGP 中允许预趋势</td></tr>
+<tr><td>Athey &amp; Imbens (2018)</td><td>交错采纳</td><td>相对“始终处理”反事实</td><td>处理时点随机（均值独立）</td><td>设计型分析框架</td></tr>
+<tr><td class="k"><b>Sun &amp; Abraham (2021)</b></td><td class="k"><b>动态 TWFE</b></td><td class="k"><b>CATT<sub>e,ℓ</sub></b></td><td class="k"><b>从未处理 / 最后处理队列</b></td><td class="k"><b>系数污染；预趋势检验失效；IW 估计量</b></td></tr>
+</table>
+<p class="note">本文是唯一专门处理<b>动态设定中每一个 lead / lag 系数</b>的工作：其他文献的基本构件是“处理状态”或若干期的平均，本文的构件精确到（队列，相对期）单元。</p>
+</div></section>
+
+<section class="slide" id="notation"><header>一、研究背景与识别对象</header><h2>记号与基本构件 CATT<sub>e,ℓ</sub></h2><div class="body">
+<p class="sm"><m>N</m> 个 i.i.d. 个体，观测 <m>T+1</m> 期；<m>D<sub>i,t</sub> ∈ {0,1}</m> 为<b>吸收性</b>处理（一旦为 1 永为 1），故处理路径由首次处理期 <m>E<sub>i</sub> = min{t : D<sub>i,t</sub>=1}</m> 唯一决定（从未处理记 <m>E<sub>i</sub>=∞</m>）。</p>
+<div class="eq"><div class="l"><div>Y<sub>i,t</sub> = Y<sup>∞</sup><sub>i,t</sub> + Σ<sub>e=0</sub><sup>T</sup> (Y<sup>e</sup><sub>i,t</sub> − Y<sup>∞</sup><sub>i,t</sub>) · 1{E<sub>i</sub> = e}</div></div><span class="n">(2)</span></div>
+<div class="eq"><div class="l"><div><span class="up">CATT</span><sub>e,ℓ</sub> = E[Y<sub>i,e+ℓ</sub> − Y<sup>∞</sup><sub>i,e+ℓ</sub> | E<sub>i</sub> = e]</div></div><span class="n">(3)</span></div>
+<ul class="sm">
+<li><b>队列</b> <m>e = {i : E<sub>i</sub> = e}</m>；<b>相对期</b> <m>ℓ = t − E<sub>i</sub></m>，队列 <m>e</m> 可观测 <m>−e ≤ ℓ ≤ T−e</m>；<m>Y<sup>∞</sup><sub>i,t</sub></m> 为“基线结果”。</li>
+<li>与 Callaway–Sant'Anna 的 <m>ATT(g,t)</m> 是同一对象：<m>ATT(g,t) = CATT<sub>g,t−g</sub></m>；比 Goodman-Bacon 的构件更细。</li>
+<li>“动态”指关注 <m>ℓ</m> 维度的变化；本文所说“异质性”专指<b>跨队列</b>差异，不限制效应随时间的变化。</li>
+<li>非吸收性处理可改写为“是否曾经处理”：如 Deryugina (2017) 把县首次遭飓风的年份编码为 <m>E<sub>i</sub></m>。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="assump"><header>一、研究背景与识别对象</header><h2>三条识别假设</h2><div class="body">
+<table class="t">
+<tr><th style="width:17%">假设</th><th style="width:48%">形式化表述</th><th>直观含义</th></tr>
+<tr><td><b>A1 基线结果的平行趋势</b></td><td><m>E[Y<sup>∞</sup><sub>i,t</sub> − Y<sup>∞</sup><sub>i,s</sub> | E<sub>i</sub> = e]</m> 对所有 <m>e ∈ supp(E<sub>i</sub>)</m> 相同（<m>∀s≠t</m>）</td><td>若都不被处理，各队列的走势相同</td></tr>
+<tr><td><b>A2 处理前无预期</b></td><td><m>E[Y<sup>e</sup><sub>i,e+ℓ</sub> − Y<sup>∞</sup><sub>i,e+ℓ</sub> | E<sub>i</sub> = e] = 0</m>，对所有 <m>ℓ&lt;0</m></td><td>处理前不会提前改变行为，处理前潜在结果等于基线结果</td></tr>
+<tr><td><b>A3 处理效应同质</b></td><td><m>CATT<sub>e,ℓ</sub> = ATT<sub>ℓ</sub></m>，与队列 <m>e</m> 无关（对每个 <m>ℓ</m>）</td><td>各队列共享同一效应路径（<b>允许</b>动态）</td></tr>
+</table>
+<ul class="sm">
+<li>A1 是广义平行趋势，比“基线均值独立于 <m>E<sub>i</sub></m>”弱：允许时点依赖不随时间变化的特征（如慢性病）。若样本含从未处理组，它们也须满足 A1，否则应剔除。</li>
+<li>A2 是均值意义下的“无提前反应”；A3 要求<b>每一个</b> <m>ℓ</m> 上都同质，只要某一个 <m>ℓ</m> 跨队列不同即被违背，因此很强。</li>
+</ul>
+<div class="box sm"><b>三者关系：</b>命题 1 不用任何假设；命题 2 用 A1；命题 3 用 A1+A2；命题 4 用 A1+A3。识别 <m>CATT<sub>e,ℓ</sub></m> 本身需要 A1+A2。</div>
+</div></section>
+
+<section class="slide" id="assump2"><header>一、研究背景与识别对象</header><h2>三条假设与相关文献的对照</h2><div class="body">
+<table class="t s">
+<tr><th style="width:6%"></th><th style="width:52%">与相关文献的关系</th><th>备注</th></tr>
+<tr><td class="c"><b>A1</b></td><td>与 de Chaisemartin–D'Haultfœuille (2020) 相同；弱于 Athey–Imbens (2018) 的“均值独立”；Callaway–Sant'Anna (2020a) 给出以协变量为条件的更弱版本；Goodman-Bacon (2018) 针对特定估计目标给出仅要求某加权平均为零的更弱版本</td><td>典型违背：Ashenfelter 下降（培训前收入已下滑）</td></tr>
+<tr><td class="c"><b>A2</b></td><td>弱于 Athey–Imbens 的确定性条件（逐个体 <m>Y<sup>e</sup><sub>i,e+ℓ</sub> = Y<sup>∞</sup><sub>i,e+ℓ</sub></m>）；Borusyak–Jaravel 在 DGP 中显式加入预趋势示性变量以允许预期；CS 与 Goodman-Bacon 通过把处理前观测当作未处理潜在结果而隐含假设</td><td>个体不知道完整处理路径时最合理；Hendren (2017) 给出预知的例子</td></tr>
+<tr><td class="c"><b>A3</b></td><td>Athey–Imbens 限制“随时间”的异质性（<m>CATT</m> 可随 <m>e</m> 变、不随 <m>ℓ</m> 变）；Borusyak–Jaravel 的“仅跨时间跨度”允许随 <m>ℓ</m> 变、不随 <m>e</m> 变；CS 允许任意异质性；de Chaisemartin–D'Haultfœuille 允许“跨组且跨期”异质；Goodman-Bacon 允许“跨个体不随时间”或“随时间不跨个体”两类</td><td>本文只限制<b>跨队列</b>差异，不限制路径形状</td></tr>
+</table>
+<p class="sm" style="margin:.5cqw 0"><b>异质性的三个来源</b>（第 3.4.1 节）：① 队列的协变量不同（如晚处理者年龄更大）；② 个体按预期收益选择处理时点（仍与 A1 相容，因为 A1 只排除基于<b>基线结果演变</b>的选择）；③ 效应随日历时间变化（如宏观冲击）。</p>
+</div></section>
+
+<section class="slide" id="survey"><header>一、研究背景与识别对象</header><h2>应用文献调查：8 篇中有 6 篇排除 ℓ = −1</h2><div class="body">
+<table class="t s" style="font-size:1.86cqw">
+<tr><th style="width:31%">论文</th><th class="c">二元吸收</th><th class="c">时点差异</th><th class="c">排除前置</th><th class="c">排除远端</th><th class="c">合并远端</th><th class="c">含从未处理</th><th class="c">相对期平衡</th></tr>
+<tr><td>Bosch and Campos-Vazquez (2014)</td><td class="c">X</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Fitzpatrick and Lovenheim (2014)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Gallagher (2014)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c">X</td><td class="c"></td></tr>
+<tr><td>Tewari (2014)</td><td class="c">X</td><td class="c">X</td><td class="c">0</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c">X</td></tr>
+<tr><td>Ujhelyi (2014)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c">X</td><td class="c"></td></tr>
+<tr><td>Bailey and Goodman-Bacon (2015)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c">X</td><td class="c">X</td></tr>
+<tr><td>Deryugina (2017)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c">X</td><td class="c">X</td></tr>
+<tr><td>Deschênes et al. (2017)</td><td class="c">X</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+<tr><td>He and Wang (2017)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Lafortune et al. (2018)</td><td class="c">X</td><td class="c">X</td><td class="c">0</td><td class="c">X</td><td class="c"></td><td class="c">X</td><td class="c"></td></tr>
+<tr><td>Kuziemko et al. (2018)</td><td class="c">X</td><td class="c">X</td><td class="c">−1</td><td class="c"></td><td class="c">X</td><td class="c"></td><td class="c"></td></tr>
+<tr><td>Markevich and Zhuravskaya (2018)</td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td></tr>
+</table>
+<p class="note">计数：二元吸收处理 10 篇；时点有差异 8 篇；排除 <m>ℓ=−1</m> 6 篇、排除 <m>ℓ=0</m> 2 篇；<b>排除远端仅 1 篇</b>，合并远端 6 篇；含从未处理组 5 篇；相对期平衡 3 篇。</p>
+</div></section>
+
+<section class="slide" id="s2"><header>目录</header><h2>二、TWFE 相对期系数的分解</h2><div class="body"><ol class="ag">
+<li>研究背景与识别对象</li><li class="cur">TWFE 相对期系数的分解</li><li>交互加权（IW）估计量</li><li>实证应用与总结</li></ol>
+<div class="box sm">本节要回答：<b>把 μ<sub>g</sub> 写成 CATT 的线性组合，权重是多少、由什么决定、为何会污染</b>。</div></div></section>
+
+<section class="slide" id="spec"><header>二、TWFE 相对期系数的分解</header><h2>统一框架与四类常见设定</h2><div class="body">
+<div class="eq"><div class="l"><div>Y<sub>i,t</sub> = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>g∈G</sub> μ<sub>g</sub> 1{t − E<sub>i</sub> ∈ g} + υ<sub>i,t</sub></div></div><span class="n">(4)</span></div>
+<table class="t s">
+<tr><th style="width:19%">设定</th><th style="width:44%"><m>G</m> 的取法</th><th><m>g<sup>excl</sup></m></th></tr>
+<tr><td>静态（式 6）</td><td>单组 <m>[0,T]</m>，等价于 <m>1{E<sub>i</sub> ≤ t}</m></td><td><m>[−T, −1]</m></td></tr>
+<tr><td>完全动态（式 7）</td><td>单点集 <m>{−K},…,{−2},{0},…,{L}</m></td><td><m>−T..−K−1,\ −1,\ L+1..T</m></td></tr>
+<tr><td>合并远端（式 8）</td><td>上述 + 合并组 <m>[−T,−K)</m> 与 <m>(L,T]</m></td><td><m>{−1}</m></td></tr>
+<tr><td>截尾（trim）</td><td>删样本使面板在相对期上平衡</td><td>同完全动态</td></tr>
+</table>
+<div class="box sm"><b>为什么至少要排除两期？</b>两个线性相关：① <m>Σ<sub>ℓ∈[−T,T]</sub> D<sup>ℓ</sup><sub>i,t</sub> = 1</m>，与个体固定效应共线；② <m>t − E<sub>i</sub> = ℓ</m> 使线性时间趋势可由“个体 FE + 时间 FE + 相对期哑变量”的线性组合表示（Borusyak–Jaravel 2017）。因此无从未处理组且日历期平衡时，至少排除两期。</div>
+<p class="note">实践：排除 <m>ℓ=−1</m>（8 篇中 6 篇）或 <m>ℓ=0</m>（2 篇）；合并或截尾远端很常见，但<b>都不能解决污染</b>——截尾只是机械地去掉被截时期的效应。</p>
+</div></section>
+
+<section class="slide" id="prop1"><header>二、TWFE 相对期系数的分解</header><h2>命题 1：不施加任何假设时的分解</h2><div class="body">
+<p class="sm">记 <m>f(e,ℓ) := E[Y<sub>i,e+ℓ</sub> − Y<sup>∞</sup><sub>i,0</sub> | E<sub>i</sub>=e] − E[Y<sup>∞</sup><sub>i,e+ℓ</sub> − Y<sup>∞</sup><sub>i,0</sub>]</m>，即“观测到的趋势”减去“基线的趋势”：</p>
+<div class="eq xs"><div class="l">
+<div>μ<sub>g</sub> = Σ<sub>ℓ∈g</sub> Σ<sub>e≠∞</sub> ω<sup>g</sup><sub>e,ℓ</sub> f(e,ℓ) <span class="up">（自身期）</span></div>
+<div>　 + Σ<sub>g'≠g</sub> Σ<sub>ℓ∈g'</sub> Σ<sub>e≠∞</sub> ω<sup>g</sup><sub>e,ℓ</sub> f(e,ℓ) <span class="up">（其他纳入期）</span></div>
+<div>　 + Σ<sub>ℓ∈g<sup>excl</sup></sub> Σ<sub>e≠∞</sub> ω<sup>g</sup><sub>e,ℓ</sub> f(e,ℓ) <span class="up">（被排除期）</span></div>
+<div>　 + Σ<sub>t</sub> ω<sup>g</sup><sub>∞,t</sub> f(∞,t) <span class="up">（从未处理组）</span></div>
+</div><span class="n">(9)–(12)</span></div>
+<ul class="sm">
+<li>权重 <m>ω<sup>g</sup><sub>e,ℓ</sub></m> 等于：把 <m>D<sup>ℓ</sup><sub>i,t</sub>·1{E<sub>i</sub>=e}</m> 对式 (4) 中<b>全部</b>组示性变量 <m>{1{t−E<sub>i</sub>∈g}}<sub>g∈G</sub></m> 及双向固定效应回归时，<m>1{t−E<sub>i</sub>∈g}</m> 的总体系数。</li>
+<li><b>求和性质</b>：自身组 <m>Σ<sub>ℓ∈g</sub>Σ<sub>e</sub>ω<sup>g</sup><sub>e,ℓ</sub> = 1</m>；其他每个纳入组 <m>Σ<sub>ℓ∈g'</sub>Σ<sub>e</sub>ω<sup>g</sup><sub>e,ℓ</sub> = 0</m>；全部被排除期 <m>Σ<sub>ℓ∈g<sup>excl</sup></sub>Σ<sub>e</sub>ω<sup>g</sup><sub>e,ℓ</sub> = −1</m>。</li>
+<li>但<b>单个权重不受 [0,1] 约束</b>：可以为负、可以大于 1；这也是“和为 1 不等于凸组合”的根源。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="aux"><header>二、TWFE 相对期系数的分解</header><h2>权重的估计：一条辅助回归</h2><div class="body">
+<div class="eq"><div class="l"><div>D<sup>ℓ</sup><sub>i,t</sub> · 1{E<sub>i</sub> = e} = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>g∈G</sub> ω<sup>g</sup><sub>e,ℓ</sub> 1{t − E<sub>i</sub> ∈ g} + u<sub>i,t</sub></div></div><span class="n">(13)</span></div>
+<ul class="sm">
+<li>被解释变量是“队列 × 相对期”单元哑变量，回归元与原回归完全相同（含双向 FE），所得系数就是 <m>ω<sup>g</sup><sub>e,ℓ</sub></m>；同质性版本把被解释变量换成 <m>D<sup>ℓ</sup><sub>i,t</sub></m>，得 <m>ω<sup>g</sup><sub>ℓ</sub> = Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ</sub></m>。</li>
+<li>权重<b>只依赖队列分布与设定选择</b>，与结果变量无关：可以在看结果之前先做诊断；Stata 命令 <span class="up">eventstudyweights</span> 自动完成。</li>
+<li>加入协变量时：先把协变量偏出，再把 (9)–(11) 中括号内的项换成偏出协变量后的项；权重同样在 (13) 中控制相同协变量来估。</li>
+<li>正文未推导从未处理组权重 <m>ω<sup>g</sup><sub>∞,t</sub></m>（脚注 5：其表达式由 Junyuan Chen 更正），因为本文的分解重点在 <m>e ≠ ∞</m>。</li>
+</ul>
+<div class="box sm"><b>怎么用：</b>先算权重 → 看 <m>μ<sub>g</sub></m> 在多大程度上由其他时期的 CATT 决定 → 判断需要多大的效应异质性才会造成实质污染。若其他期权重都接近 0，TWFE 才近似“干净”。</div>
+</div></section>
+
+<section class="slide" id="prop23"><header>二、TWFE 相对期系数的分解</header><h2>命题 2–3：加入平行趋势与无预期后仍不干净</h2><div class="body">
+<p class="sm">命题 2（仅 A1）：在 A1 下 <m>f(e,ℓ) = CATT<sub>e,ℓ</sub></m>（式 15 中的趋势差项恰为 0），于是</p>
+<div class="eq xs"><div class="l">
+<div>μ<sub>g</sub> = Σ<sub>ℓ∈g</sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ</sub> CATT<sub>e,ℓ</sub></div>
+<div>+ Σ<sub>g'≠g, g'∈G</sub> Σ<sub>ℓ'∈g'</sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div>
+<div>+ Σ<sub>ℓ'∈g<sup>excl</sup></sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div>
+</div><span class="n">(14)</span></div>
+<p class="sm">命题 3（A1 + A2）：处理前 <m>CATT<sub>e,ℓ'&lt;0</sub> = 0</m>，只剩处理后项，但<b>其他相对期的处理后 CATT 仍在</b>：</p>
+<div class="eq xs"><div class="l">
+<div>μ<sub>g</sub> = Σ<sub>ℓ'∈g, ℓ'≥0</sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div>
+<div>+ Σ<sub>g'≠g</sub> Σ<sub>ℓ'∈g', ℓ'≥0</sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div>
+<div>+ Σ<sub>ℓ'∈g<sup>excl</sup>, ℓ'≥0</sub> Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div>
+</div><span class="n">(16)</span></div>
+<div class="box sm"><b>关键含义：</b>即使 A1 与 A2 都成立，处理前系数（<m>g</m> 只含 <m>ℓ&lt;0</m>）仍是<b>处理后</b> <m>CATT<sub>e,ℓ'≥0</sub></m> 的函数；它还会受权重非线性与负权重影响。故 <m>μ̂<sub>ℓ&lt;0</sub></m> 既不能接受也不能拒绝平行趋势。</div>
+</div></section>
+
+<section class="slide" id="prop4"><header>二、TWFE 相对期系数的分解</header><h2>命题 4：同质性下只剩“被排除期”的污染</h2><div class="body">
+<p class="sm">在 A1 + A3 下 <m>CATT<sub>e,ℓ</sub> = ATT<sub>ℓ</sub></m>，把 (14) 中的 <m>ω</m> 对 <m>e</m> 求和：</p>
+<div class="eq xs"><div class="l"><div>μ<sub>g</sub> = Σ<sub>ℓ∈g</sub> ω<sup>g</sup><sub>ℓ</sub> ATT<sub>ℓ</sub> + Σ<sub>g'≠g</sub> Σ<sub>ℓ'∈g'</sub> ω<sup>g</sup><sub>ℓ'</sub> ATT<sub>ℓ'</sub> + Σ<sub>ℓ'∈g<sup>excl</sup></sub> ω<sup>g</sup><sub>ℓ'</sub> ATT<sub>ℓ'</sub></div></div><span class="n">(17)</span></div>
+<p class="sm">其中 <m>ω<sup>g</sup><sub>ℓ</sub> = Σ<sub>e</sub> ω<sup>g</sup><sub>e,ℓ</sub></m>，等于把 <m>D<sup>ℓ</sup><sub>i,t</sub></m> 对全部组示性变量与双向 FE 回归时 <m>1{t−E<sub>i</sub>∈g}</m> 的系数（式 18）。对<b>完全动态</b>设定（每个 <m>g</m> 为单点集），其他纳入期的权重为 0，分解简化为：</p>
+<div class="eq"><div class="l"><div>μ<sub>ℓ</sub> = ATT<sub>ℓ</sub> + Σ<sub>ℓ'∈g<sup>excl</sup></sub> ω<sup>ℓ</sup><sub>ℓ'</sub> ATT<sub>ℓ'</sub></div></div><span class="n">(19)</span></div>
+<ul class="sm">
+<li><b>即使效应同质</b>，只要被排除期的效应不为 0，<m>μ<sub>ℓ</sub></m> 仍有偏；这与异质性无关，是设定选择造成的。</li>
+<li>对含组（binned）设定，避免其他组污染的一个<b>充分条件</b>是：只把效应相同的相对期合并成一组（此时该组权重和为 0）。</li>
+<li>实践含义：<b>只排除你确信效应为 0 的时期</b>（如 A2 下的 <m>ℓ=−1</m>）；不要为了“省事”把远端处理后时期一起丢掉。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="ovb"><header>二、TWFE 相对期系数的分解</header><h2>为什么会污染：遗漏变量偏误的直觉</h2><div class="body">
+<p class="sm">在 A1 下，“真模型”是饱和回归——队列 FE + 时间 FE + 每个“队列 × 相对期”交互，交互项系数就是 <m>CATT<sub>e,ℓ</sub></m>：</p>
+<div class="eq xs"><div class="l">
+<div>Y<sub>i,t</sub> = Σ<sub>e</sub> E[Y<sup>∞</sup><sub>i,0</sub>|E<sub>i</sub>=e]·1{E<sub>i</sub>=e} + Σ<sub>s</sub> E[Y<sup>∞</sup><sub>i,s</sub>−Y<sup>∞</sup><sub>i,0</sub>]·1{t=s}</div>
+<div>　 + Σ<sub>ℓ'∈g<sup>incl</sup></sub> Σ<sub>e∈I<sub>ℓ'</sub></sub> CATT<sub>e,ℓ'</sub> (D<sup>ℓ'</sup><sub>i,t</sub>·1{E<sub>i</sub>=e}) + Σ<sub>ℓ'∈g<sup>excl</sup></sub> Σ<sub>e∈I<sub>ℓ'</sub></sub> CATT<sub>e,ℓ'</sub> (D<sup>ℓ'</sup><sub>i,t</sub>·1{E<sub>i</sub>=e}) + ε<sub>i,t</sub></div>
+</div><span class="n">(20)</span></div>
+<p class="sm">TWFE 只放“相对期”哑变量，等于<b>遗漏了队列×相对期的交互</b>。由 OVB 公式，被估系数等于“遗漏项的系数 × 遗漏项对纳入项的回归系数”：</p>
+<div class="eq"><div class="l"><div>μ<sub>ℓ</sub> = Σ<sub>e,ℓ'</sub> ω<sup>ℓ</sup><sub>e,ℓ'</sub> CATT<sub>e,ℓ'</sub></div></div><span class="n">(21)</span></div>
+<div class="box sm"><b>相关性从哪来？</b>交错处理下，面板<b>不可能同时</b>在日历时间与相对首次处理时间上平衡。因此即使控制了个体与时间 FE，相对期哑变量之间仍然相关：同一期内不同 <m>ℓ</m> 互斥（负相关），跨期又受队列构成变化影响。<b>“遗漏的交互”因此对纳入的相对期哑变量有非零回归系数。</b></div>
+</div></section>
+
+<section class="slide" id="wstruct"><header>二、TWFE 相对期系数的分解</header><h2>权重的结构：队列分布的非线性函数</h2><div class="body">
+<div class="eq"><div class="l"><div>ω<sup>ℓ</sup><sub>e,ℓ'</sub> = (σ<sub>e,·</sub>)<sup>⊤</sup> Δ<sub>e+ℓ'</sub> A<sup>−1</sup><sub>ℓ</sub></div></div><span class="n">(22)</span></div>
+<div class="eq xs"><div class="l"><div>A<sub>ℓ,ℓ'</sub> = Σ<sub>t</sub> <span class="up">Cov</span>(D<sup>ℓ</sup><sub>i,t</sub>, D<sup>ℓ'</sup><sub>i,t</sub>) − <span class="f"><span>1</span><span>T+1</span></span> <span class="up">Cov</span>(1{E<sub>i</sub>∈I<sub>ℓ</sub>}, 1{E<sub>i</sub>∈I<sub>ℓ'</sub>})</div></div><span class="n">(23)</span></div>
+<table class="t s">
+<tr><th style="width:12%">要素</th><th>含义</th><th style="width:34%">为何非线性</th></tr>
+<tr><td><m>σ<sub>e,·</sub></m></td><td>队列哑变量之间的协方差向量：<m><span class="up">Cov</span>(1{E<sub>i</sub>=e}, 1{E<sub>i</sub>=e'})</m></td><td>关于队列 <m>e</m> 的份额呈二次变化；小队列权重小</td></tr>
+<tr><td><m>Δ<sub>e+ℓ'</sub></m></td><td>去均值相对期哑变量矩阵；元素为 <m>E[D<sup>ℓ</sup><sub>i,t</sub>|E<sub>i</sub>=e'] − <span class="f"><span>1</span><span>T+1</span></span>1{e'∈I<sub>ℓ</sub>}</m></td><td><m>T</m> 大时第二项很小，近似为哑变量本身</td></tr>
+<tr><td><m>A<sup>−1</sup><sub>ℓ</sub></m></td><td>去均值相对期哑变量协方差矩阵的逆中对应 <m>D<sup>ℓ</sup></m> 的一行</td><td><m>A</m> 一般<b>非对角</b>（同期互斥、跨期由队列构成关联），求逆后非线性</td></tr>
+</table>
+<p class="note">结论：权重是队列分布的非线性函数、一般非零，也不限于 [0,1]；但可由辅助回归 (13) 轻松估计。</p>
+</div></section>
+
+<section class="slide" id="toy"><header>二、TWFE 相对期系数的分解</header><h2>例子：T = 2、两个队列，μ<sub>−2</sub> 的完整展开</h2><div class="body">
+<p class="sm">平衡面板、<m>E<sub>i</sub>∈{1,2}</m>、无从未处理组。纳入全部四个相对期哑变量至少产生两个共线性，故取 <m>g<sup>incl</sup>={−2,0}</m>、<m>g<sup>excl</sup>={−1,1}</m>：</p>
+<div class="eq sm"><div class="l"><div>Y<sub>i,t</sub> = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>ℓ∈{−2,0}</sub> μ<sub>ℓ</sub> D<sup>ℓ</sup><sub>i,t</sub> + υ<sub>i,t</sub></div></div><span class="n">(24)</span></div>
+<div class="eq sm"><div class="l">
+<div>μ<sub>−2</sub> = CATT<sub>2,−2</sub> + <span class="f"><span>1</span><span>2</span></span>CATT<sub>1,0</sub> − <span class="f"><span>1</span><span>2</span></span>CATT<sub>2,0</sub></div>
+<div>+ <span class="f"><span>1</span><span>2</span></span>CATT<sub>1,1</sub> − CATT<sub>1,−1</sub> − <span class="f"><span>1</span><span>2</span></span>CATT<sub>2,−1</sub></div>
+</div><span class="n">(25)</span></div>
+<table class="t s">
+<tr><th style="width:30%">项</th><th style="width:30%">来源</th><th>在什么假设下消失</th></tr>
+<tr><td><m>CATT<sub>2,−2</sub></m></td><td>自身期（权重 1）</td><td>A2（无预期）</td></tr>
+<tr><td><m><span class="f"><span>1</span><span>2</span></span>(CATT<sub>1,0</sub> − CATT<sub>2,0</sub>)</m></td><td>其他纳入期（权重和为 0）</td><td>A3（同质）</td></tr>
+<tr><td><m>−CATT<sub>1,−1</sub> − <span class="f"><span>1</span><span>2</span></span>CATT<sub>2,−1</sub></m></td><td>被排除期 <m>ℓ'=−1</m></td><td>A2</td></tr>
+<tr><td><m>+<span class="f"><span>1</span><span>2</span></span>CATT<sub>1,1</sub></m></td><td>被排除期 <m>ℓ'=+1</m></td><td><b>只有滞后效应为 0 时</b></td></tr>
+</table>
+<div class="box sm">校验求和规则：自身期 1；纳入期 <m>½−½=0</m>；排除期 <m>½−1−½=−1</m>。<b>即便 A2 与 A3 同时成立</b>，只要 <m>CATT<sub>1,1</sub>≠0</m>，<m>μ<sub>−2</sub></m> 仍非零——无预趋势也会“拒绝”。且该例中权重与队列份额无关。</div>
+</div></section>
+
+<section class="slide" id="wplot"><header>二、TWFE 相对期系数的分解</header><h2>权重如何随队列份额变化（对应原文图 1）</h2><div class="body">
+<p class="sm">仍用式 (24)：<m>E<sub>i</sub>∈{1,2,∞}</m>，令队列 1、2 份额相等，从未处理组份额 <m>q</m> 在 <m>[0,0.99]</m> 变化。下表为按式 (13) 复算的 <m>ω<sup>−2</sup><sub>e,ℓ'</sub></m>（<m>ω<sup>−2</sup><sub>2,−2</sub>≡1</m> 未列）：</p>
+<table class="t s">
+<tr><th style="width:28%">队列分布 <m>(P(E=1), P(E=2), P(∞))</m></th><th class="c"><m>ω<sub>1,0</sub></m></th><th class="c"><m>ω<sub>2,0</sub></m></th><th class="c"><m>ω<sub>1,−1</sub></m></th><th class="c"><m>ω<sub>2,−1</sub></m></th><th class="c"><m>ω<sub>1,1</sub></m></th><th class="c">纳入期和</th><th class="c">排除期和</th></tr>
+<tr><td>(0.50, 0.50, 0)</td><td class="c">0.500</td><td class="c">−0.500</td><td class="c">−1.000</td><td class="c">−0.500</td><td class="c">0.500</td><td class="c">0</td><td class="c">−1</td></tr>
+<tr><td>(0.45, 0.45, 0.10)</td><td class="c">0.456</td><td class="c">−0.456</td><td class="c">−0.824</td><td class="c">−0.544</td><td class="c">0.368</td><td class="c">0</td><td class="c">−1</td></tr>
+<tr><td>(0.25, 0.25, 0.50)</td><td class="c">0.350</td><td class="c">−0.350</td><td class="c">−0.400</td><td class="c">−0.650</td><td class="c">0.050</td><td class="c">0</td><td class="c">−1</td></tr>
+<tr><td>(0.05, 0.05, 0.90)</td><td class="c">0.295</td><td class="c">−0.295</td><td class="c">−0.182</td><td class="c">−0.705</td><td class="c"><b>−0.114</b></td><td class="c">0</td><td class="c">−1</td></tr>
+</table>
+<ul class="sm">
+<li><b>非线性</b>：份额变化时权重并非线性移动；无从未处理组时（<m>q=0</m>）权重与份额无关，是特例。</li>
+<li><b>纳入期</b>：每期权重和为 0，但绝对值非零 → 异质时 <m>Σ<sub>e</sub>ω<sup>−2</sup><sub>e,0</sub>CATT<sub>e,0</sub></m> 不抵消；同质时抵消为 0。</li>
+<li><b>被排除期</b>：权重和为 −1，但可取<b>负值</b>（末行 <m>ω<sub>1,1</sub> = −0.114</m>）→ 这不是对排除期 CATT 的凸平均，加权“基准”可落在其凸包之外。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="chain"><header>二、TWFE 相对期系数的分解</header><h2>命题链小结：假设越多，污染越少但不为零</h2><div class="body">
+<table class="t s">
+<tr><th style="width:13%">假设</th><th style="width:38%"><m>μ<sub>g</sub></m> 等于</th><th style="width:24%">剩余污染</th><th>推论</th></tr>
+<tr><td>无</td><td>各期“观测趋势 − 基线趋势”的线性组合（命题 1）</td><td>全部，含从未处理组趋势差</td><td>无因果解释</td></tr>
+<tr><td><b>A1</b></td><td>CATT 的线性组合（命题 2）</td><td>其他纳入期 + 被排除期</td><td>权重非线性、可负</td></tr>
+<tr><td><b>A1 + A2</b></td><td>处理后 CATT 的线性组合（命题 3）</td><td>处理后 CATT 进入 lead 系数</td><td><b>预趋势检验失效</b></td></tr>
+<tr><td><b>A1 + A3</b></td><td>ATT 的线性组合（命题 4）</td><td>仅被排除期</td><td>排除期须效应为零</td></tr>
+</table>
+<div class="box sm"><b>要同时消除所有污染</b>需要 A1 + A2 + A3 以及“被排除期效应为零”，而 A3 在应用中几乎不可能成立（例如住院效应随年龄、宏观环境变化）。因此：<b>与其祈祷假设成立，不如换一个不依赖它们的估计量</b>。</div>
+<p class="note">推论：检验 <m>μ<sub>ℓ&lt;0</sub> = 0</m> 的常用做法，在 A1+A2 下仍可能因处理后异质性而拒绝（假阳性），也可能因污染项相互抵消而接受（假阴性）。</p>
+</div></section>
+
+<section class="slide" id="s3"><header>目录</header><h2>三、交互加权（IW）估计量</h2><div class="body"><ol class="ag">
+<li>研究背景与识别对象</li><li>TWFE 相对期系数的分解</li><li class="cur">交互加权（IW）估计量</li><li>实证应用与总结</li></ol>
+<div class="box sm">本节要回答：<b>能否构造一个权重非负、和为 1、且不受其他时期影响的动态效应估计量？</b></div></div></section>
+
+<section class="slide" id="target"><header>三、交互加权（IW）估计量</header><h2>目标参数：按队列份额加权的凸组合</h2><div class="body">
+<div class="eq"><div class="l"><div>ν<sub>g</sub> = <span class="f"><span>1</span><span>|g|</span></span> Σ<sub>ℓ∈g</sub> Σ<sub>e</sub> <span class="up">CATT</span><sub>e,ℓ</sub> · <span class="up">Pr</span>{E<sub>i</sub> = e | E<sub>i</sub> ∈ [−ℓ, T−ℓ]}</div></div><span class="n">(26)</span></div>
+<ul class="sm">
+<li>权重 = 在<b>能观测到相对期 ℓ</b> 的队列（<m>E<sub>i</sub>∈[−ℓ,T−ℓ]</m>，即 <m>0≤e+ℓ≤T</m>）中，队列 <m>e</m> 所占的份额；显然非负、关于 <m>e</m> 求和为 1，再除以 <m>|g|</m> 归一。</li>
+<li>为什么选这个聚合：<m>μ<sub>g</sub></m> 的问题正是“非凸 + 其他期非零权重”；<m>ν<sub>g</sub></m> 的权重是<b>可解释的代表性份额</b>，且只用到第 <m>ℓ</m> 期的 <m>CATT</m>。</li>
+<li>其他聚合（如 Callaway–Sant'Anna 建议的）也可以；本文聚焦 <m>ν<sub>g</sub></m> 以对应 <m>μ<sub>g</sub></m>。</li>
+</ul>
+<div class="box sm"><b>直观</b>：<m>ν<sub>g</sub></m> 回答的是“对处理后第 <m>ℓ</m> 期仍在样本中、且在第 <m>ℓ</m> 期处于处理状态的队列，平均效应是多少”。它不依赖效应同质性，也不依赖被排除期的效应为零。</div>
+</div></section>
+
+<section class="slide" id="threestep"><header>三、交互加权（IW）估计量</header><h2>三步法：交互回归 → 队列份额 → 加权平均</h2><div class="body">
+<div class="eq"><div class="l"><div>Y<sub>i,t</sub> = α<sub>i</sub> + λ<sub>t</sub> + Σ<sub>e∉C</sub> Σ<sub>ℓ≠−1</sub> δ<sub>e,ℓ</sub> (1{E<sub>i</sub>=e} · D<sup>ℓ</sup><sub>i,t</sub>) + ε<sub>i,t</sub></div></div><span class="n">(27)</span></div>
+<div class="eq"><div class="l"><div>ν̂<sub>g</sub> = <span class="f"><span>1</span><span>|g|</span></span> Σ<sub>ℓ∈g</sub> Σ<sub>e</sub> δ̂<sub>e,ℓ</sub> · <span class="up">Pr̂</span>{E<sub>i</sub> = e | E<sub>i</sub> ∈ [−ℓ, T−ℓ]}</div></div><span class="n">(28)</span></div>
+<ol class="sm">
+<li><b>第 1 步</b>：估计式 (27)，得到每个（队列，相对期）单元的 <m>δ̂<sub>e,ℓ</sub></m>。设定中排除基准相对期（<m>ℓ=−1</m>）与对照队列集合 <m>C</m>。</li>
+<li><b>第 2 步</b>：用样本份额估计权重 <m><span class="up">Pr</span>{E<sub>i</sub>=e | E<sub>i</sub>∈[−ℓ,T−ℓ]}</m>，即 <m>N<sub>e</sub> / Σ<sub>e'∈h<sub>ℓ</sub></sub> N<sub>e'</sub></m>。</li>
+<li><b>第 3 步</b>：按式 (28) 加权平均；若 <m>g</m> 为单点集则 <m>|g|=1</m>。</li>
+</ol>
+<p class="sm"><b>一致性</b>：在 A1 + A2 下 <m>δ̂<sub>e,ℓ</sub> →<sup>p</sup> CATT<sub>e,ℓ</sub></m>（命题 5），样本份额一致，故 <m>ν̂<sub>g</sub></m> 一致估计以队列份额为权重的凸组合。名字沿用 Gibbons–Serrato–Urbancic (2019) 的 interaction-weighted 估计量（其针对截面固定效应模型，本文推广到面板 TWFE）。</p>
+</div></section>
+
+<section class="slide" id="step1"><header>三、交互加权（IW）估计量</header><h2>第 1 步的细节：δ̂ 就是一个 2×2 DID</h2><div class="body">
+<div class="eq xs"><div class="l">
+<div>δ̂<sub>e,ℓ</sub> = <span class="f"><span>E<sub>N</sub>[(Y<sub>i,e+ℓ</sub> − Y<sub>i,s</sub>)·1{E<sub>i</sub>=e}]</span><span>E<sub>N</sub>[1{E<sub>i</sub>=e}]</span></span> − <span class="f"><span>E<sub>N</sub>[(Y<sub>i,e+ℓ</sub> − Y<sub>i,s</sub>)·1{E<sub>i</sub>∈C}]</span><span>E<sub>N</sub>[1{E<sub>i</sub>∈C}]</span></span></div>
+</div><span class="n">(29)</span></div>
+<p class="sm"><b>定义 2 的良定义条件</b>：队列 <m>e</m> 非空；存在处理前时期 <m>s&lt;e</m>；对照队列 <m>C ⊆ {c : e+ℓ &lt; c ≤ T}</m> 非空——即对照组在 <m>e+ℓ</m> 时<b>一定尚未被处理</b>。</p>
+<table class="t s">
+<tr><th style="width:26%">情形</th><th>设定</th></tr>
+<tr><td>有从未处理组</td><td><m>C = {∞}</m>，用全部观测估计 (27)；<m>s = e−1</m>（因排除 <m>ℓ=−1</m>）</td></tr>
+<tr><td>无从未处理组</td><td><m>C = {max E<sub>i</sub>}</m>（最后处理队列），并<b>删除 <m>t ≥ max E<sub>i</sub></m></b> 的观测（这些期所有人已处理，对照为空）</td></tr>
+<tr><td>有始终处理队列</td><td><m>E<sub>i</sub>=0</m> 的队列必须排除（不存在处理前时期，<m>δ<sub>0,ℓ</sub></m> 无定义）</td></tr>
+</table>
+<div class="box sm">因此回归 (27) 的 <m>δ̂<sub>e,ℓ</sub></m> 正是“处理前期 <m>s=e−1</m>、对照队列 <m>C</m>”的 DID 估计量。<b>IW 与 Callaway–Sant'Anna 的差别主要就在 <m>C</m> 的选择</b>（最后处理队列 vs 尚未处理队列），两者依赖不同且互不嵌套的平行趋势假设。</div>
+</div></section>
+
+<section class="slide" id="prop5"><header>三、交互加权（IW）估计量</header><h2>命题 5：δ̂<sub>e,ℓ</sub> 无偏且一致（A1 + A2）</h2><div class="body">
+<p class="sm">只需证明 <m>E[Y<sub>i,e+ℓ</sub> − Y<sub>i,s</sub> | E<sub>i</sub>=e] − E[Y<sub>i,e+ℓ</sub> − Y<sub>i,s</sub> | E<sub>i</sub>∈C] = CATT<sub>e,ℓ</sub></m>：</p>
+<div class="eq xs"><div class="l">
+<div>E[Y<sub>e+ℓ</sub>−Y<sub>s</sub> | E=e] − Σ<sub>c∈C</sub> <span class="up">Pr</span>(c|C) E[Y<sub>e+ℓ</sub>−Y<sub>s</sub> | E=c]</div>
+<div>= E[Y<sup>e</sup><sub>e+ℓ</sub>−Y<sup>e</sup><sub>s</sub> | E=e] − Σ<sub>c</sub> <span class="up">Pr</span>(c|C) E[Y<sup>c</sup><sub>e+ℓ</sub>−Y<sup>c</sup><sub>s</sub> | E=c]　　<span class="up">（定义潜在结果）</span></div>
+<div>= E[Y<sup>e</sup><sub>e+ℓ</sub>−Y<sup>∞</sup><sub>s</sub> | E=e] − Σ<sub>c</sub> <span class="up">Pr</span>(c|C) E[Y<sup>∞</sup><sub>e+ℓ</sub>−Y<sup>∞</sup><sub>s</sub> | E=c]　　<span class="up">（A2：s&lt;e≤c 均为处理前）</span></div>
+<div>= <span class="up">CATT</span><sub>e,ℓ</sub> + E[Y<sup>∞</sup><sub>e+ℓ</sub>−Y<sup>∞</sup><sub>s</sub> | E=e] − Σ<sub>c</sub> <span class="up">Pr</span>(c|C) E[Y<sup>∞</sup><sub>e+ℓ</sub>−Y<sup>∞</sup><sub>s</sub> | E=c]</div>
+<div>= <span class="up">CATT</span><sub>e,ℓ</sub>　　<span class="up">（A1：两组的基线趋势差相同）</span></div>
+</div></div>
+<ul class="sm">
+<li>式 (29) 的两个比值分别是条件均值的无偏一致估计量（迭代期望 + 大数定律 + Slutsky）；因此 <m>δ̂<sub>e,ℓ</sub></m> 无偏且一致。</li>
+<li>注意 <m>s</m> 可以取任意 <m>&lt;e</m>、<m>C</m> 可以取任意满足 <m>e+ℓ&lt;c</m> 的集合：这为放松假设提供了自由度（见下页）。</li>
+<li>无协变量、<m>C</m> 取尚未处理队列时，本方法与 Callaway–Sant'Anna (2020a) 一致，可用 R 包 <span class="up">did</span> 构造 IW 估计量。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="asym"><header>三、交互加权（IW）估计量</header><h2>渐近性质与推断（命题 6）</h2><div class="body">
+<div class="eq sm"><div class="l"><div>√N (ν̂<sub>ℓ</sub> − <span class="up">vec</span>(f<sub>ℓ</sub>)<sup>⊤</sup>δ) →<sup>d</sup> N(0, δ<sup>⊤</sup>Σ<sup>f</sup><sub>ℓ</sub>δ + Σ<sub>ℓ</sub>)</div></div><span class="n">(C.7)</span></div>
+<div class="eq xs"><div class="l"><div>Σ<sub>ℓ</sub> = <span class="up">vec</span>(f<sub>ℓ</sub>)<sup>⊤</sup> V<sup>−1</sup><sub>B̈</sub> <span class="up">Var</span>(Σ<sub>t</sub> B̈<sub>i,t</sub> ε̈<sub>i,t</sub>) V<sup>−1</sup><sub>B̈</sub> <span class="up">vec</span>(f<sub>ℓ</sub>),　V<sub>B̈</sub> = Σ<sub>t</sub> E[B̈<sub>i,t</sub>B̈<sup>⊤</sup><sub>i,t</sub>]</div></div><span class="n">(C.8)</span></div>
+<ul class="sm">
+<li><b>一致</b>：<m>ν̂<sub>ℓ</sub> →<sup>p</sup> Σ<sub>e∈h<sub>ℓ</sub></sub> Pr{E<sub>i</sub>=e | E<sub>i</sub>∈h<sub>ℓ</sub>} CATT<sub>e,ℓ</sub></m>（命题 6 第一部分）。</li>
+<li><b>渐近方差两块</b>：<m>δ<sup>⊤</sup>Σ<sup>f</sup><sub>ℓ</sub>δ</m> 来自队列份额的估计（<m>N<sub>e</sub>/ΣN</m> 等价于一次横截面回归的系数），<m>Σ<sub>ℓ</sub></m> 来自 <m>δ̂</m> 的估计；两者渐近不相关（因饱和回归使 <m>E[ε̈|E<sub>i</sub>]=0</m>）。</li>
+<li><b>推断</b>：可用解析方差直接构造<b>逐点</b>置信区间，不必自助法；但若要整条动态路径的<b>同时</b>置信带，仍需 Callaway–Sant'Anna 式的乘数自助法。方差按个体聚类（允许 <m>Y<sub>i,t</sub></m> 序列相关）。</li>
+<li>假设 4：至少两个队列在 <m>t=0</m> 未处理、i.i.d. 横截面、有限四阶矩、去均值设计矩阵满秩（空队列则舍弃对应回归元）。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="tradeoff"><header>三、交互加权（IW）估计量</header><h2>用 s 与 C 的取舍：放松 A1 还是放松 A2</h2><div class="body">
+<table class="t s">
+<tr><th style="width:22%">想放松的假设</th><th style="width:24%">选择</th><th style="width:26%">要求的假设</th><th>代价</th></tr>
+<tr><td><b>放松 A1</b>：只需与“尚未处理”组平行</td><td>任意 <m>s&lt;e</m>；<m>C = {c : c &gt; e+ℓ}</m></td><td>A2 严格成立；A1 只需 <m>E[Y<sup>∞</sup><sub>e+ℓ</sub>−Y<sup>∞</sup><sub>0</sub>|E=e] = E[·|E_i&gt;e+ℓ]</m></td><td>需要“尚未处理组”构成有效对照</td></tr>
+<tr><td><b>放松 A2</b>：允许处理前 <m>K</m> 期有预期</td><td><m>s &lt; e−K</m>；<m>C ⊆ {c : c &gt; e+ℓ+K}</m> 或 <m>C={max E<sub>i</sub>}</m></td><td>A1 成立（对照与处理的基线趋势相同）</td><td>可估的 <m>CATT<sub>e,ℓ</sub></m> 变少（尾部被裁掉）</td></tr>
+</table>
+<div class="box sm"><b>解读</b>：<m>s</m> 决定“用哪个处理前时期作为基准”，<m>C</m> 决定“用谁作为反事实”。这两个选择共同决定了需要哪一条平行趋势——这是 IW 框架比“一刀切”的 TWFE 更透明的地方，也说明<b>报告时必须写清 <m>s</m> 与 <m>C</m></b>。</div>
+<ul class="sm">
+<li>若处理前存在预期但不确定其长度，可用 <m>s=e−K</m> 的敏感性分析：<m>K</m> 越大，估计的 <m>ℓ</m> 越少。</li>
+<li>若存在从未处理组但担心它们与处理组不可比，可改用最后处理队列作对照——代价是须删除 <m>t≥max E<sub>i</sub></m>。</li>
+<li>协变量：可把第 1 步换成 Abadie (2005) 的 IPW、Heckman 等的结果回归、Sant'Anna–Zhao (2020) 的双重稳健估计量，再代入第 3 步。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="compare"><header>三、交互加权（IW）估计量</header><h2>与相关估计量的比较</h2><div class="body">
+<table class="t s">
+<tr><th style="width:19%">维度</th><th style="width:27%">Sun &amp; Abraham（IW）</th><th style="width:27%">Callaway &amp; Sant'Anna</th><th>Borusyak–Jaravel–Spiess (2021)</th></tr>
+<tr><td>基本构件</td><td><m>CATT<sub>e,ℓ</sub></m>（与 CS 相同）</td><td><m>ATT(g,t)</m></td><td>单位 × 时期的处理效应（插补反事实）</td></tr>
+<tr><td>无从未处理组时</td><td>最后处理队列，删 <m>t≥max E</m></td><td>尚未处理队列</td><td>以尚未处理单位插补</td></tr>
+<tr><td>平行趋势</td><td colspan="2" class="c">两者的假设<b>互不嵌套</b>：SA 要求与最后队列同趋势，CS 要求与尚未处理队列同趋势</td><td>与未处理/尚未处理单位同趋势</td></tr>
+<tr><td>协变量</td><td>可借 CS / DR 方法（原文未展开）</td><td>原生支持（IPW / OR / DR）</td><td>可（条件平行趋势）</td></tr>
+<tr><td>推断</td><td>解析方差，逐点置信区间</td><td>自助法，整条路径同时置信带</td><td>解析方差</td></tr>
+<tr><td>实现</td><td>一个交互 TWFE + 加权平均；<span class="up">eventstudyinteract</span></td><td>逐个 2×2 再聚合；R 包 <span class="up">did</span></td><td>插补 + OLS；<span class="up">did_imputation</span></td></tr>
+</table>
+<p class="note">论文自身的定位（第 1.1 节）：与 CS 最相似，但 (i) 对照组选择不同；(ii) 可写成一个回归设定，对应用者更熟悉；(iii) 未像 CS 那样系统处理时变协变量。de Chaisemartin–D'Haultfœuille 与 Goodman-Bacon 分别给出替代估计量与诊断，但没有像本文这样刻画动态路径。</p>
+</div></section>
+
+<section class="slide" id="s4"><header>目录</header><h2>四、实证应用与总结</h2><div class="body"><ol class="ag">
+<li>研究背景与识别对象</li><li>TWFE 相对期系数的分解</li><li>交互加权（IW）估计量</li><li class="cur">实证应用与总结</li></ol>
+<div class="box sm">本节要回答：<b>在真实数据上，TWFE 的权重长什么样、偏差有多大、IW 改变了什么结论</b>。</div></div></section>
+
+<section class="slide" id="data"><header>四、实证应用与总结</header><h2>数据：HRS 住院冲击，四个队列、无从未处理组</h2><div class="body">
+<ul class="sm">
+<li>沿用 Dobkin et al. (2018)：两年一次的 HRS；识别在两期连续调查中出现、并在后一期新报告过去两年有<b>非妊娠</b>住院的个体，年龄 50–59 岁。</li>
+<li>与原文不同：限于第 7–11 轮（约 2004–2012）始终出现的子样本 ⇒ 日历期 <m>t=0,…,4</m>（<m>T=4</m>），<m>E<sub>i</sub>∈{1,2,3,4}</m>，<b>N = 656</b>；样本只含曾住院者，故<b>没有从未处理组</b>。</li>
+<li>结果变量：自付医疗支出、劳动收入（自报、2005 年美元、在 99.95 百分位截尾）。</li>
+</ul>
+<table class="t s">
+<tr><th style="width:26%">队列 <m>E<sub>i</sub></m></th><th style="width:30%">索引住院的调查轮次</th><th class="c">人数 <m>N<sub>e</sub></m></th><th class="c">份额</th></tr>
+<tr><td>1</td><td>第 8 轮</td><td class="c">252</td><td class="c">38.4%</td></tr>
+<tr><td>2</td><td>第 9 轮</td><td class="c">176</td><td class="c">26.8%</td></tr>
+<tr><td>3</td><td>第 10 轮</td><td class="c">163</td><td class="c">24.8%</td></tr>
+<tr><td>4</td><td>第 11 轮（最后处理）</td><td class="c">65</td><td class="c">9.9%</td></tr>
+</table>
+<p class="note">队列规模由表 2 面板 D 的“尚未住院”样本量反推：<m>656−404=252</m>，<m>404−228=176</m>，<m>228−65=163</m>，<m>E<sub>i</sub>=4</m> 为 65 人。由于无从未处理组，IW 以队列 4 为对照，并删除 <m>t=4</m>（此时所有人已住院）。</p>
+</div></section>
+
+<section class="slide" id="assumph"><header>四、实证应用与总结</header><h2>情境中三条假设的可信度</h2><div class="body">
+<table class="t s">
+<tr><th style="width:12%">假设</th><th style="width:44%">在本情境中的评估</th><th>处理方式</th></tr>
+<tr><td><b>A1</b></td><td>更重、自付支出更高、收入更低的人更早住院 ⇒ “均值独立”不合理；但 A1 允许时点依赖慢性病等不随时间变化的特征，较可信。仍担心住院者收入在住院前已呈下降趋势。</td><td>沿用 Dobkin et al.，把 A1 限定在<b>曾住院者内部</b>（不与从未住院者比较）</td></tr>
+<tr><td><b>A2</b></td><td>处理限定为很可能是<b>意外</b>的住院，处理前无预期较可信；若个体对住院概率有私人信息并提前调整行为则违背。</td><td>接受 A2；以 <m>s=e−1</m> 为基准</td></tr>
+<tr><td><b>A3</b></td><td><b>很可能不成立</b>：晚住院者机械地更年长，而自付支出取决于保险慷慨程度（随年龄增长进入 Medicare 而变化）；劳动收入效应取决于住院时的劳动力市场（金融危机期间更难重返岗位）。</td><td>正因如此，TWFE 与 IW 可能给出不同结果</td></tr>
+</table>
+<div class="box sm"><b>论文的论证策略</b>：A1 与 A2 大体可信 ⇒ <m>δ̂<sub>e,ℓ</sub></m> 可解释为 <m>CATT<sub>e,ℓ</sub></m>；A3 可疑 ⇒ <m>μ̂<sub>ℓ</sub></m> 的权重问题在本例中<b>不是无害的技术细节</b>，而是会实际改变数值的。</div>
+</div></section>
+
+<section class="slide" id="fe"><header>四、实证应用与总结</header><h2>TWFE 设定与 μ̂<sub>−2</sub> 背后的权重（原文图 2）</h2><div class="body">
+<p class="sm">沿用 Dobkin et al. 的式 (3)，纳入至多三阶超前与滞后，排除 <m>ℓ=−1</m>（及 <m>ℓ=−4</m>），不截尾、不加调查权重：</p>
+<div class="eq xs"><div class="l"><div>Y<sub>i,t</sub> = α<sub>i</sub> + λ<sub>t</sub> + μ<sub>−3</sub>D<sup>−3</sup><sub>i,t</sub> + μ<sub>−2</sub>D<sup>−2</sup><sub>i,t</sub> + μ<sub>0</sub>D<sup>0</sup><sub>i,t</sub> + μ<sub>1</sub>D<sup>1</sup><sub>i,t</sub> + μ<sub>2</sub>D<sup>2</sup><sub>i,t</sub> + μ<sub>3</sub>D<sup>3</sup><sub>i,t</sub> + υ<sub>i,t</sub></div></div><span class="n">(30)</span></div>
+<p class="sm">用式 (13) 的辅助回归（被解释变量 <m>1{E<sub>i</sub>=e}·D<sup>ℓ</sup><sub>i,t</sub></m>，回归元为式 (30) 的相对轮次哑变量与双向 FE）估计 <m>ω<sup>−2</sup><sub>e,ℓ</sub></m>：</p>
+<ul class="sm">
+<li>来自 <m>ℓ=−2</m> 的四个队列权重<b>和为 1</b>；其他每个纳入轮次 <m>ℓ∈{−3,0,1,2,3}</m> 的权重<b>和为 0</b>；被排除轮次 <m>ℓ∈{−4,−1}</m> 的权重<b>和为 −1</b>——与命题 1 完全一致。</li>
+<li>关键发现：<b>滞后期上的权重非负且不小</b> ⇒ <m>μ̂<sub>−2</sub></m> 对“住院的动态效应”很敏感，<b>并没有把预趋势单独分离出来</b>；<m>ℓ=−3,0,1,2</m> 处的效应异质性都会改变 <m>μ̂<sub>−2</sub></m>。</li>
+<li>也就是说，即使图画出来“处理前系数不显著”，它也不是对预趋势的检验；作者建议用 <span class="up">eventstudyweights</span> 画出这类权重图（Sun 2020）。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="table3"><header>四、实证应用与总结</header><h2>表 3：FE 与 IW 的估计值及背后的 CATT</h2><div class="body">
+<table class="t s" style="font-size:1.76cqw">
+<tr><th class="c" style="width:10%"><m>ℓ</m></th><th class="c" style="width:20%">FE <m>μ̂<sub>ℓ</sub></m></th><th class="c" style="width:20%">IW <m>ν̂<sub>ℓ</sub></m></th><th class="c" style="width:17%"><m>δ̂<sub>1,ℓ</sub></m></th><th class="c" style="width:17%"><m>δ̂<sub>2,ℓ</sub></m></th><th class="c"><m>δ̂<sub>3,ℓ</sub></m></th></tr>
+<tr><th colspan="6" style="text-align:left">面板 (a)　自付医疗支出</th></tr>
+<tr><td class="c">−3</td><td class="c">149 (792)</td><td class="c">591 (1273)</td><td class="c">–</td><td class="c">–</td><td class="c">591 (1273)</td></tr>
+<tr><td class="c">−2</td><td class="c"><b>203 (480)</b></td><td class="c">353 (698)</td><td class="c">–</td><td class="c">299 (967)</td><td class="c">411 (1030)</td></tr>
+<tr><td class="c">−1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">0</td><td class="c">3013 (511)</td><td class="c">2960 (543)</td><td class="c">2826 (1038)</td><td class="c">3031 (704)</td><td class="c">3092 (998)</td></tr>
+<tr><td class="c">1</td><td class="c">888 (664)</td><td class="c">530 (587)</td><td class="c">825 (912)</td><td class="c">107 (653)</td><td class="c">–</td></tr>
+<tr><td class="c">2</td><td class="c">1172 (983)</td><td class="c">800 (1010)</td><td class="c">800 (1010)</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td class="c">3</td><td class="c">1914 (1426)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><th colspan="6" style="text-align:left">面板 (b)　劳动收入</th></tr>
+<tr><td class="c">−3</td><td class="c">−2642 (3504)</td><td class="c">−8228 (6592)</td><td class="c">–</td><td class="c">–</td><td class="c">−8228 (6592)</td></tr>
+<tr><td class="c">−2</td><td class="c"><b>−5089 (3005)</b></td><td class="c">−7823 (4197)</td><td class="c">–</td><td class="c">−7691 (6348)</td><td class="c">−7964 (4766)</td></tr>
+<tr><td class="c">−1</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+<tr><td class="c">0</td><td class="c">−1225 (2742)</td><td class="c">−863 (2967)</td><td class="c">455 (5593)</td><td class="c">3032 (4152)</td><td class="c">−7107 (5883)</td></tr>
+<tr><td class="c">1</td><td class="c">−7508 (4312)</td><td class="c">−5435 (4348)</td><td class="c">−1670 (6500)</td><td class="c">−10,826 (4863)</td><td class="c">–</td></tr>
+<tr><td class="c">2</td><td class="c">−11,102 (5976)</td><td class="c">−10,670 (6154)</td><td class="c">−10,670 (6154)</td><td class="c">–</td><td class="c">–</td></tr>
+<tr><td class="c">3</td><td class="c">−8780 (8332)</td><td class="c">–</td><td class="c">–</td><td class="c">–</td><td class="c">–</td></tr>
+</table>
+<p class="note">括号内为个体层面聚类的标准误。FE 用 <m>t=0,…,4</m>；IW 与 <m>δ̂</m> 用 <m>t=0,…,3</m>，对照队列 <m>C={4}</m>，基准 <m>s=e−1</m>。空白（–）表示该 <m>(e,ℓ)</m> 单元无定义或不存在。</p>
+</div></section>
+
+<section class="slide" id="hull"><header>四、实证应用与总结</header><h2>凸包检验：FE 的 μ̂<sub>−2</sub> 落在凸包之外</h2><div class="body">
+<table class="t s">
+<tr><th style="width:17%">结果</th><th class="c" style="width:8%"><m>ℓ</m></th><th class="c" style="width:17%">FE <m>μ̂<sub>ℓ</sub></m></th><th style="width:34%">对应的 <m>CATT<sub>e,ℓ</sub></m> 估计（<m>δ̂<sub>e,ℓ</sub></m>）</th><th class="c">是否在凸包内</th></tr>
+<tr><td>自付医疗支出</td><td class="c">−2</td><td class="c"><b>203</b></td><td>299（<m>e=2</m>）、411（<m>e=3</m>）</td><td class="c"><b>否</b>（低于最小值）</td></tr>
+<tr><td>自付医疗支出</td><td class="c">0</td><td class="c">3013</td><td>2826、3031、3092</td><td class="c">是</td></tr>
+<tr><td>劳动收入</td><td class="c">−2</td><td class="c"><b>−5089</b></td><td>−7691（<m>e=2</m>）、−7964（<m>e=3</m>）</td><td class="c"><b>否</b>（高于最大值）</td></tr>
+<tr><td>劳动收入</td><td class="c">0</td><td class="c">−1225</td><td>455、3032、−7107</td><td class="c">是</td></tr>
+</table>
+<ul class="sm">
+<li><b>凸包</b>：若 <m>μ̂<sub>ℓ</sub></m> 是这些 <m>CATT</m> 的非负、和为 1 的加权平均，必落在其最小值与最大值之间。两种结果下 <m>μ̂<sub>−2</sub></m> 都越界 ⇒ 权重必含负值或混入其他期污染。</li>
+<li>IW 的 <m>ν̂<sub>ℓ</sub></m> 按构造是凸组合，且不依赖其他 <m>ℓ'≠ℓ</m> 的 <m>CATT</m>，可解释为“首次处理后第 ℓ 期的平均处理效应”。</li>
+<li>量级上 FE 与 IW 接近 ⇒ Dobkin et al. 的结论仍成立：收入大幅且持续下降（<m>ℓ=2</m> 约 −1.1 万），自付支出增加短暂且较小（<m>ℓ=0</m> 约 3000）。</li>
+</ul>
+<div class="box sm"><b>方法论教训</b>：结论“碰巧正确”不等于方法正确。本例 FE 与 IW 数值接近，但 FE 的 leads 无法解释、<m>μ̂<sub>−2</sub></m> 也不在凸包内；换到异质性更强的场景，差异会放大。</div>
+</div></section>
+
+<section class="slide" id="concl"><header>四、实证应用与总结</header><h2>结论与作者的建议</h2><div class="body">
+<h3>论文的三点结论</h3>
+<ol class="sm">
+<li>相对期系数 <m>μ<sub>ℓ</sub></m> 可能落在对应 <m>CATT<sub>e,ℓ</sub></m> 的凸包之外，并吸收 <m>ℓ</m> 以外时期的伪项。</li>
+<li>根源是把 <m>μ<sub>ℓ</sub></m> 写成 <m>CATT<sub>e,ℓ</sub></m> 的线性组合：权重可非凸、在其他相对期非零。</li>
+<li>IW 估计量一致、渐近正态、易实现，权重是队列份额的凸组合。</li>
+</ol>
+<h3>对应用研究者的三条建议</h3>
+<ul class="sm">
+<li><b>诊断</b>：用辅助回归 (13) 估权重（<span class="up">eventstudyweights</span>），在任意假定的异质性结构下评估污染。</li>
+<li><b>换估计量与检验</b>：以 IW（或 CS、BJS）为主结果，写清 <m>s</m> 与 <m>C</m>；预趋势检验改用 <m>ν̂<sub>ℓ&lt;0</sub></m> 并配合敏感性分析。</li>
+<li><b>审慎排除</b>：只排除确信效应为零的时期，不随意排除远端处理后时期或合并。</li>
+</ul>
+</div></section>
+
+<section class="slide" id="limits"><header>四、实证应用与总结</header><h2>局限、延伸与讨论</h2><div class="body">
+<div class="cols">
+<div><h3>论文自身的局限</h3>
+<ul class="xs">
+<li><b>协变量</b>：正文未系统处理条件平行趋势下的 IW 性质，只说明可借 CS / DR 方法。</li>
+<li><b>推断</b>：仅逐点置信区间，无整条路径的同时置信带。</li>
+<li><b>组成变化</b>：不同 <m>ℓ</m> 的权重来自不同队列子集 <m>h<sub>ℓ</sub></m>，跨 <m>ℓ</m> 比较可能混入队列构成变化。</li>
+<li><b>效率</b>：只用单一基期 <m>s=e−1</m>，未利用全部处理前信息。</li>
+<li><b>范围</b>：二元吸收性处理；连续或非吸收性处理不在框架内。</li>
+</ul></div>
+<div><h3>延伸阅读</h3>
+<ul class="xs">
+<li>Rambachan &amp; Roth (2023)：平行趋势不成立时的敏感性分析（Honest DiD）。</li>
+<li>Borusyak, Jaravel &amp; Spiess (2021)：插补估计量，效率更高。</li>
+<li>de Chaisemartin &amp; D'Haultfœuille 后续：连续处理、异质性稳健的 <m>DID<sub>M</sub></m>。</li>
+<li>预趋势检验的再检验：Roth (2019) 指出“先检验再估计”带来的功效扭曲。</li>
+</ul>
+<h3>可供讨论的问题</h3>
+<ul class="xs">
+<li>最后处理队列只有 65 人（9.9%）：以它为对照是否可信？若改用 CS 的尚未处理对照，结论会变吗？</li>
+<li>事件研究图在 <m>ℓ</m> 之间比较时，应如何同时呈现“队列构成”这一层信息？</li>
+</ul></div>
+</div>
+</div></section>
+
+<section class="slide" id="refs"><header>参考文献</header><h2>主要参考文献</h2><div class="body">
+<div class="cols"><div><ul class="xs" style="font-size:1.72cqw;line-height:1.35">
+<li>Abadie, A. (2005). Semiparametric difference-in-differences estimators. <i>Review of Economic Studies</i>, 72(1), 1–19.</li>
+<li>Athey, S., &amp; Imbens, G. W. (2018). Design-based analysis in difference-in-differences settings with staggered adoption. arXiv:1808.05293.</li>
+<li>Borusyak, K., &amp; Jaravel, X. (2017). Revisiting event study designs. Working paper.</li>
+<li>Borusyak, K., Jaravel, X., &amp; Spiess, J. (2021). Revisiting event study designs: Robust and efficient estimation. arXiv:2108.12419.</li>
+<li>Callaway, B., &amp; Sant'Anna, P. H. C. (2021). Difference-in-differences with multiple time periods. <i>Journal of Econometrics</i>, 225(2), 200–230.</li>
+<li>de Chaisemartin, C., &amp; D'Haultfœuille, X. (2020). Two-way fixed effects estimators with heterogeneous treatment effects. <i>American Economic Review</i>, 110(9), 2964–2996.</li>
+<li>Dobkin, C., Finkelstein, A., Kluender, R., &amp; Notowidigdo, M. J. (2018). The economic consequences of hospital admissions. <i>American Economic Review</i>, 108(2), 308–352.</li>
+</ul></div><div><ul class="xs" style="font-size:1.72cqw;line-height:1.35">
+<li>Gibbons, C. E., Suárez Serrato, J. C., &amp; Urbancic, M. B. (2019). Broken or fixed effects? <i>Journal of Econometric Methods</i>, 8(1).</li>
+<li>Goodman-Bacon, A. (2021). Difference-in-differences with variation in treatment timing. <i>Journal of Econometrics</i>, 225(2), 254–291.</li>
+<li>Rambachan, A., &amp; Roth, J. (2023). A more credible approach to parallel trends. <i>Review of Economic Studies</i>.</li>
+<li>Roth, J. (2019). Pre-test with caution: Event-study estimates after testing for parallel trends. Working paper.</li>
+<li>Sant'Anna, P. H. C., &amp; Zhao, J. (2020). Doubly robust difference-in-differences estimators. <i>Journal of Econometrics</i>, 219(1), 101–122.</li>
+<li>Sun, L. (2020). eventstudyweights: Stata module. Statistical Software Components.</li>
+<li>Sun, L., &amp; Abraham, S. (2021). Estimating dynamic treatment effects in event studies with heterogeneous treatment effects. <i>Journal of Econometrics</i>, 225(2), 175–199.</li>
+</ul></div></div>
+</div></section>
+
+<section class="slide" id="appA"><header>附录　证明要点</header><h2>附录 A：双重去均值与命题 1 的证明思路</h2><div class="body">
+<div class="eq xs"><div class="l"><div>Ẍ<sub>i,t</sub> = X<sub>i,t</sub> − E[X<sub>i,t</sub>] − <span class="f"><span>1</span><span>T+1</span></span> Σ<sub>s=0</sub><sup>T</sup> X<sub>i,s</sub> + <span class="f"><span>1</span><span>T+1</span></span> Σ<sub>s=0</sub><sup>T</sup> E[X<sub>i,s</sub>]</div></div><span class="n">(A.1)</span></div>
+<p class="sm"><b>引理 1</b>：<m>E[Ẍ<sub>i,t</sub>]=0</m>；<m>Σ<sub>t</sub>Ẍ<sub>i,t</sub>=0</m>；幂等性 <m>Σ<sub>t</sub>E[Ẍ<sub>i,t</sub>Z̈<sub>i,t</sub>] = Σ<sub>t</sub>E[X<sub>i,t</sub>Z̈<sub>i,t</sub>] = Σ<sub>t</sub>E[Ẍ<sub>i,t</sub>Z<sub>i,t</sub>]</m>；时不变变量被湮灭（<m>Z<sub>i,t</sub>=Z<sub>i</sub> ⇒ Z̈<sub>i,t</sub>=0</m>）。</p>
+<p class="sm"><b>命题 1 的证明三步</b>（附录 B）：</p>
+<ol class="xs">
+<li>偏出双向 FE 后写成 <m>Ÿ<sub>i,t</sub> = μ<sup>⊤</sup>D̈<sub>i,t</sub> + υ<sub>i,t</sub></m>，由幂等性得 <m>μ<sub>g</sub> = e<sub>g</sub><sup>⊤</sup>(Σ<sub>t</sub>E[D̈<sub>i,t</sub>D<sub>i,t</sub><sup>⊤</sup>])<sup>−1</sup> Σ<sub>t</sub>E[D̈<sub>i,t</sub>Y<sub>i,t</sub>]</m>。</li>
+<li>利用 <m>Σ<sub>t</sub>E[D̈<sub>i,t</sub>Y<sup>∞</sup><sub>i,0</sub>]=0</m>（时不变被湮灭）与 <m>E[D̈<sub>i,t</sub>]=0</m>，把 <m>Y<sub>i,t</sub></m> 换成 <m>Y<sub>i,t</sub> − Y<sup>∞</sup><sub>i,0</sub></m>，并把条件期望展开为 <m>Σ<sub>ℓ</sub>Σ<sub>e</sub>D<sup>ℓ</sup><sub>i,t</sub>1{E<sub>i</sub>=e}f(e,e+ℓ) + f(∞,t)1{E<sub>i</sub>=∞}</m>。</li>
+<li>逐项合并即得 (9)–(12)；<m>ω<sup>g</sup><sub>e,ℓ</sub></m> 恰是辅助回归 (13) 的系数；对 <m>ℓ</m> 或 <m>e</m> 求和即得 1 / 0 / −1 三条规则（附录 B 式 B.16–B.23）。</li>
+</ol>
+<p class="note">命题 2–4 的证明分别是：用 A1 把 <m>f(e,ℓ)</m> 换成 <m>CATT<sub>e,ℓ</sub></m>；用 A2 删去 <m>ℓ&lt;0</m> 的项；用 A3 令 <m>CATT<sub>e,ℓ</sub>=ATT<sub>ℓ</sub></m> 并对 <m>e</m> 求和。</p>
+</div></section>
+
+<section class="slide" id="appB"><header>附录　复算核对</header><h2>附录 B：对文中数值的独立复算</h2><div class="body">
+<p class="sm"><b>(1) 式 (25) 的权重</b>：对 <m>T=2</m>、<m>E<sub>i</sub>∈{1,2}</m> 用加权最小二乘做辅助回归 (13)，份额取 (0.5, 0.5) 与 (0.2, 0.8) 均得同一组系数，与式 (25) 一致：</p>
+<table class="t s">
+<tr><th class="c"><m>(e,ℓ)</m></th><th class="c">(2,−2)</th><th class="c">(1,0)</th><th class="c">(2,0)</th><th class="c">(1,1)</th><th class="c">(1,−1)</th><th class="c">(2,−1)</th><th class="c">校验</th></tr>
+<tr><td class="c">复算值</td><td class="c">1</td><td class="c">+0.5</td><td class="c">−0.5</td><td class="c">+0.5</td><td class="c">−1</td><td class="c">−0.5</td><td class="c">1 / 0 / −1 ✓</td></tr>
+</table>
+<p class="sm"><b>(2) 表 3 的 IW</b>：用队列规模 (252, 176, 163) 对 <m>δ̂</m> 加权，可精确复现 IW 列：</p>
+<table class="t s">
+<tr><th class="c">单元</th><th>权重（能观测到该 ℓ 的处理队列）</th><th class="c">复算 <m>ν̂</m></th><th class="c">表 3</th></tr>
+<tr><td class="c">支出 <m>ℓ=0</m></td><td>(252·2826 + 176·3031 + 163·3092) / 591</td><td class="c">2960.4</td><td class="c">2960</td></tr>
+<tr><td class="c">支出 <m>ℓ=−2</m></td><td>(176·299 + 163·411) / 339</td><td class="c">352.9</td><td class="c">353</td></tr>
+<tr><td class="c">支出 <m>ℓ=1</m></td><td>(252·825 + 176·107) / 428</td><td class="c">529.7</td><td class="c">530</td></tr>
+<tr><td class="c">收入 <m>ℓ=0</m></td><td>(252·455 + 176·3032 + 163·(−7107)) / 591</td><td class="c">−863.2</td><td class="c">−863</td></tr>
+<tr><td class="c">收入 <m>ℓ=−2</m></td><td>(176·(−7691) + 163·(−7964)) / 339</td><td class="c">−7822.3</td><td class="c">−7823</td></tr>
+<tr><td class="c">收入 <m>ℓ=1</m></td><td>(252·(−1670) + 176·(−10826)) / 428</td><td class="c">−5435.1</td><td class="c">−5435</td></tr>
+</table>
+<div class="box sm"><b>(3) 细节</b>：附录 C 把 <m>h<sub>ℓ</sub></m> 印作 <m>{e : 1−ℓ ≤ e ≤ max E−1−ℓ}</m>；按表 3 反推，实际使用的是 <m>{e : −ℓ ≤ e ≤ max E−1−ℓ}</m> 且剔除对照队列（即 <m>0 ≤ e+ℓ ≤ max E−1</m>），如 <m>ℓ=−2</m> 用队列 2、3，<m>ℓ=1</m> 用队列 1、2。按此可复现上表全部数值。</div>
+</div></section>
+
+
+<section class="slide" id="end"><div class="body cover"><h1>谢谢！欢迎批评指正</h1><p>Sun &amp; Abraham (2021), <i>Journal of Econometrics</i> 225: 175–199</p><p>要点回顾：TWFE 的相对期系数会被其他时期的效应污染；预趋势检验失效；IW 以队列份额为权重，给出凸组合。</p><img src="ruc-logo.png" alt="中国人民大学"></div></section>
+
+</main>
+<nav class="controls" aria-label="翻页"><button id="prev" aria-label="上一页">←</button><button id="next" aria-label="下一页">→</button></nav>
+<script>
+const deck=document.querySelector('main');
+const frames=Array.from(deck.querySelectorAll('.slide'));
+const prev=document.querySelector('#prev'), next=document.querySelector('#next');
+let index=0;
+function row(left,right){
+  const line=document.createElement('div');
+  for(const text of [left,right]){
+    const span=document.createElement('span');span.textContent=text;line.append(span);
+  }
+  return line;
+}
+frames.forEach((frame,i)=>{
+  const footer=document.createElement('footer');
+  footer.append(row(deck.dataset.author,deck.dataset.institute),row(deck.dataset.shortTitle,(i+1)+' / '+frames.length));
+  frame.append(footer);
+});
+function show(){
+  index=Math.max(0,frames.findIndex(frame=>'#'+frame.id===location.hash));
+  frames.forEach((frame,i)=>frame.classList.toggle('active',i===index));
+  prev.disabled=index===0;next.disabled=index===frames.length-1;
+}
+function step(delta){const frame=frames[index+delta];if(frame)location.hash=frame.id}
+prev.onclick=()=>step(-1);next.onclick=()=>step(1);
+document.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault();step(event.key==='ArrowRight'?1:-1);
+  }
+});
+window.addEventListener('hashchange',show);show();deck.classList.add('ready');
+</script></html>
